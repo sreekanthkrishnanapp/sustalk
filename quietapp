@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>sustalk — A quiet space in a world that never stops talking</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#faf8f4;
+  --bg2:#f4f0e8;
+  --bg3:#eee8dc;
+  --card:#f0ebe1;
+  --border:#ddd5c4;
+  --border2:#e8e1d4;
+  --text:#1c1814;
+  --body:#3a342c;
+  --muted:#7a7065;
+  --soft:#b0a696;
+  --accent:#b08d6a;
+  --accent2:#d4b896;
+  --accenth:#8a6a48;
+  --green:#547358;
+  --greenbg:#ecf2ec;
+  --pill:#ede7dc;
+  --pillb:#d9d0c2;
+}
+body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--body);line-height:1.6;overflow-x:hidden}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:999;width:0;transition:width .1s linear}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:66px;background:rgba(250,248,244,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border2)}
+.logo{font-family:'Lora',serif;font-size:20px;font-weight:500;color:var(--text);text-decoration:none}
+.logo-accent{color:var(--accent)}
+.nav-r{display:flex;align-items:center;gap:28px}
+.nl{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.nl:hover{color:var(--text)}
+.ncta{font-size:13px;font-weight:500;color:var(--bg);background:var(--text);padding:9px 22px;border-radius:100px;text-decoration:none;transition:background .2s,transform .15s}
+.ncta:hover{background:var(--accenth);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:94vh;display:flex;align-items:center;justify-content:center;padding:60px 24px 40px;position:relative;overflow:hidden}
+.hero-bg-glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1080px;width:100%}
+.hero-left{animation:fadeUp .8s ease .1s both}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);background:rgba(176,141,106,.1);border:1px solid rgba(176,141,106,.25);padding:6px 16px;border-radius:100px;margin-bottom:28px}
+.pdot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.hero h1{font-family:'Lora',serif;font-size:clamp(36px,4.5vw,58px);font-weight:400;line-height:1.18;letter-spacing:-.025em;color:var(--text);margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:16px;font-weight:300;color:var(--muted);line-height:1.8;margin-bottom:40px;max-width:420px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--text);color:var(--bg);font-family:'Lora',serif;font-size:15px;font-style:italic;font-weight:500;padding:14px 30px;border-radius:100px;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 20px rgba(28,24,20,.15)}
+.btn-p:hover{background:var(--accenth);transform:translateY(-2px);box-shadow:0 8px 28px rgba(138,106,72,.3)}
+.btn-s{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--muted);font-size:14px;padding:14px 22px;border-radius:100px;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.btn-s:hover{border-color:var(--accent2);color:var(--text);transform:translateY(-1px)}
+.hero-social-proof{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.avs{display:flex}
+.av{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--bg);margin-left:-9px;font-size:14px;display:flex;align-items:center;justify-content:center;background:var(--card)}
+.av:first-child{margin-left:0}
+.hero-right{animation:fadeUp .8s ease .25s both;display:flex;justify-content:center;align-items:center}
+
+/* DIVIDER WAVE */
+.wave-divider{width:100%;overflow:hidden;line-height:0}
+.wave-divider svg{display:block;width:100%}
+
+/* SECTION BASE */
+section{padding:96px 24px}
+.si{max-width:1080px;margin:0 auto}
+.stag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.stag::before{content:'';display:inline-block;width:22px;height:1px;background:var(--accent)}
+h2.sh{font-family:'Lora',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;line-height:1.22;letter-spacing:-.022em;color:var(--text);margin-bottom:16px}
+h2.sh em{font-style:italic;color:var(--accent)}
+.sdesc{font-size:16px;font-weight:300;color:var(--muted);line-height:1.75;max-width:520px}
+
+/* NOISE VS SIGNAL SECTION */
+.noise-section{background:var(--bg2)}
+.noise-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.noise-copy p{font-size:16px;font-weight:300;line-height:1.8;color:var(--muted);margin-bottom:14px}
+.noise-copy p strong{font-weight:500;color:var(--text)}
+.pull-quote{font-family:'Lora',serif;font-style:italic;font-size:20px;color:var(--text);line-height:1.55;padding:22px 0 22px 22px;border-left:2px solid var(--accent2);margin:28px 0;background:var(--card);border-radius:0 12px 12px 0;padding-right:22px}
+.noise-illo{display:flex;justify-content:center}
+
+/* WHY IT MATTERS */
+.matters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.mcard{padding:28px 24px;background:var(--bg);border:1px solid var(--border2);border-radius:20px;transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden}
+.mcard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(176,141,106,.04),transparent);pointer-events:none}
+.mcard:hover{transform:translateY(-5px);box-shadow:0 14px 44px rgba(28,24,20,.08)}
+.mcard-illo{margin-bottom:20px;display:flex;justify-content:center}
+.mcard h3{font-family:'Lora',serif;font-size:17px;font-weight:500;color:var(--text);margin-bottom:8px}
+.mcard p{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.7}
+
+/* VIBE SECTION */
+.vibe-section{background:var(--bg3)}
+.vibe-center{text-align:center;margin-bottom:52px}
+.vibe-sub{font-size:14px;color:var(--muted);font-style:italic;margin-top:10px;font-weight:300}
+.vibe-layout{display:grid;grid-template-columns:1fr auto 1fr;gap:48px;align-items:center;max-width:960px;margin:0 auto}
+.vibe-pills-col{display:flex;flex-direction:column;gap:12px}
+.vibe-pill{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--pill);border:1.5px solid var(--pillb);border-radius:14px;cursor:pointer;transition:all .2s;user-select:none}
+.vibe-pill:hover,.vibe-pill.active{background:rgba(176,141,106,.15);border-color:var(--accent2);transform:translateX(4px);box-shadow:0 4px 18px rgba(176,141,106,.15)}
+.vibe-pill.right:hover,.vibe-pill.right.active{transform:translateX(-4px)}
+.vp-emoji{font-size:20px;flex-shrink:0}
+.vp-text{font-size:13.5px;color:var(--body);line-height:1.4}
+.vibe-center-illo{display:flex;justify-content:center;align-items:center}
+
+/* HOW IT WORKS */
+.how-section{background:var(--bg2)}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px;position:relative}
+.how-connector{position:absolute;top:60px;left:calc(33.33% + 12px);right:calc(33.33% + 12px);height:1px;background:repeating-linear-gradient(90deg,var(--border) 0,var(--border) 6px,transparent 6px,transparent 14px)}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center}
+.step-illo{margin-bottom:20px;position:relative;z-index:1}
+.step-num{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:16px;font-style:italic;color:var(--accent);margin:0 auto 16px;position:relative;z-index:1}
+.step h3{font-family:'Lora',serif;font-size:17px;font-weight:500;color:var(--text);margin-bottom:8px}
+.step p{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.7}
+
+/* COMPARISON */
+.compare-section{}
+.compare-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:start;margin-top:60px}
+.compare-col{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:28px 24px}
+.compare-col.theirs{opacity:.7}
+.compare-col h4{font-family:'Lora',serif;font-size:15px;font-weight:500;color:var(--text);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.compare-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:300;line-height:1.5}
+.ci-icon{flex-shrink:0;margin-top:2px;font-size:14px}
+.compare-vs{display:flex;align-items:center;justify-content:center;width:48px;align-self:center}
+.vs-circle{width:48px;height:48px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:13px;font-style:italic;color:var(--muted)}
+
+/* TESTIMONIAL / QUOTE */
+.quote-section{background:var(--text);padding:96px 24px;position:relative;overflow:hidden}
+.quote-section::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none}
+.quote-inner{max-width:780px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.quote-mark{font-family:'Lora',serif;font-size:120px;line-height:.6;color:rgba(176,141,106,.25);display:block;margin-bottom:16px}
+.quote-text{font-family:'Lora',serif;font-size:clamp(22px,3vw,34px);font-weight:400;font-style:italic;line-height:1.45;color:rgba(250,248,244,.88);margin-bottom:32px;letter-spacing:-.01em}
+.quote-text em{color:var(--accent2);font-style:normal}
+.quote-illo{display:flex;justify-content:center;margin-top:40px}
+
+/* EARLY + WAITLIST */
+.early-section{background:var(--bg2)}
+.early-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.early-reasons{list-style:none;margin-top:32px}
+.er-li{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--border2);font-size:14px;color:var(--muted);font-weight:300;line-height:1.6}
+.er-li:last-child{border-bottom:none}
+.er-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+
+/* WAITLIST FORM */
+.wl-box{background:var(--bg);border:1px solid var(--border);border-radius:24px;padding:40px 36px;box-shadow:0 8px 52px rgba(28,24,20,.07)}
+.wl-box h3{font-family:'Lora',serif;font-size:24px;font-weight:400;color:var(--text);margin-bottom:6px}
+.wl-sub{font-size:13px;color:var(--muted);font-weight:300;margin-bottom:28px;line-height:1.6}
+.wf{margin-bottom:14px}
+.wf label{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:7px}
+.iw{position:relative}
+.iico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--soft);pointer-events:none}
+.wi{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 13px 12px 38px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .22s,box-shadow .22s;-webkit-appearance:none}
+.wi:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(176,141,106,.13)}
+.wi::placeholder{color:var(--soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vibe-tag{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:6px 0 10px;display:block}
+.mini-vibes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.mv{display:flex;align-items:center;gap:6px;padding:7px 13px;background:var(--pill);border:1.5px solid var(--pillb);border-radius:100px;font-size:12px;color:var(--muted);cursor:pointer;transition:all .18s;user-select:none}
+.mv:hover,.mv.active{background:rgba(176,141,106,.13);border-color:var(--accent2);color:var(--text)}
+.btn-wl{width:100%;padding:14px;background:var(--text);border:none;border-radius:10px;color:var(--bg);font-family:'Lora',serif;font-size:15px;font-weight:500;font-style:italic;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 2px 16px rgba(28,24,20,.13);letter-spacing:.01em}
+.btn-wl:hover{background:var(--accenth);transform:translateY(-1px);box-shadow:0 6px 24px rgba(138,106,72,.28)}
+.btn-wl:active{transform:scale(.98)}
+.pnote{display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:12px 14px;background:var(--greenbg);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.5}
+.pnico{color:var(--green);flex-shrink:0;margin-top:1px}
+.success-state{display:none;text-align:center;padding:16px 0}
+.se{font-size:52px;margin-bottom:16px;display:block}
+.success-state h3{font-family:'Lora',serif;font-size:22px;color:var(--text);margin-bottom:8px}
+.success-state p{font-size:14px;color:var(--muted);font-weight:300}
+
+/* PRIVACY */
+.priv-section{padding:80px 24px;text-align:center}
+.priv-blocks{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:44px}
+.pb{display:flex;align-items:center;gap:12px;padding:16px 22px;background:var(--card);border:1px solid var(--border2);border-radius:14px;font-size:14px;color:var(--muted);font-weight:300}
+.pb-ico{font-size:20px}
+
+/* FINAL CTA */
+.final{background:var(--text);padding:100px 24px;text-align:center;position:relative;overflow:hidden}
+.final h2{font-family:'Lora',serif;font-size:clamp(32px,5vw,60px);font-weight:400;line-height:1.2;color:var(--bg);letter-spacing:-.02em;margin-bottom:18px}
+.final h2 em{color:var(--accent2)}
+.final p{font-size:16px;font-weight:300;color:rgba(250,248,244,.55);max-width:420px;margin:0 auto 40px}
+.btn-final{display:inline-flex;align-items:center;gap:8px;background:var(--bg);color:var(--text);font-family:'Lora',serif;font-size:16px;font-style:italic;font-weight:500;padding:17px 40px;border-radius:100px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;box-shadow:0 0 40px rgba(176,141,106,.25)}
+.btn-final:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 40px rgba(176,141,106,.4)}
+.final-illo{margin-top:56px;display:flex;justify-content:center}
+
+/* FOOTER */
+footer{padding:28px 60px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft);flex-wrap:wrap;gap:12px}
+footer a{color:var(--muted);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--text)}
+.flinks{display:flex;gap:22px}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.float{animation:float 5s ease-in-out infinite}
+.float2{animation:float2 6s ease-in-out infinite .8s}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .hero-content,.noise-grid,.early-grid,.compare-grid,.vibe-layout{grid-template-columns:1fr;gap:40px}
+  .hero-right{display:none}
+  .matters-grid{grid-template-columns:1fr 1fr}
+  .how-steps{grid-template-columns:1fr;gap:32px}
+  .how-connector{display:none}
+  .vibe-pills-col:last-child,.compare-vs{display:none}
+  footer{padding:24px;flex-direction:column;text-align:center}
+  .flinks{justify-content:center}
+}
+@media(max-width:580px){
+  .matters-grid{grid-template-columns:1fr}
+  .nl{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">sus<span class="logo-accent">.</span>talk</a>
+  <div class="nav-r">
+    <a class="nl" href="#what">What it is</a>
+    <a class="nl" href="#why">Why it matters</a>
+    <a class="nl" href="#waitlist">Early access</a>
+    <a class="ncta" href="#waitlist">Join the quiet →</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <!-- Background SVG glow blobs -->
+  <div class="hero-bg-glow">
+    <svg width="100%" height="100%" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0">
+      <defs>
+        <radialGradient id="g1" cx="30%" cy="40%"><stop offset="0%" stop-color="#b08d6a" stop-opacity=".1"/><stop offset="100%" stop-color="#b08d6a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="g2" cx="80%" cy="60%"><stop offset="0%" stop-color="#d4b896" stop-opacity=".08"/><stop offset="100%" stop-color="#d4b896" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="300" cy="300" rx="500" ry="400" fill="url(#g1)"/>
+      <ellipse cx="900" cy="400" rx="400" ry="350" fill="url(#g2)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag"><span class="pdot"></span>early access — spots are open</div>
+      <h1>A quiet space<br>in a world that<br><em>never stops talking.</em></h1>
+      <p class="hero-sub">The internet is full of noise. Endless posts, endless scrolling, yet something always feels missing. sustalk is here to bring back something simple.</p>
+      <div class="hero-actions">
+        <a class="btn-p" href="#waitlist">Join the waitlist</a>
+        <a class="btn-s" href="#what">Learn more ↓</a>
+      </div>
+      <div class="hero-social-proof">
+        <div class="avs">
+          <div class="av">😊</div><div class="av">🧡</div><div class="av">💬</div><div class="av">🌿</div><div class="av">✨</div>
+        </div>
+        <span><strong style="color:var(--text)">247 people</strong> already waiting quietly</span>
+      </div>
+    </div>
+
+    <!-- HERO ILLUSTRATION: Two people, speech bubbles, calm setting -->
+    <div class="hero-right">
+      <svg width="440" height="420" viewBox="0 0 440 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="float">
+        <!-- Soft background circle -->
+        <circle cx="220" cy="210" r="190" fill="#f0ebe1" opacity=".6"/>
+        <circle cx="220" cy="210" r="155" fill="#e8e0d2" opacity=".5"/>
+
+        <!-- Left person (seated, leaning forward) -->
+        <g transform="translate(60,130)">
+          <!-- body/torso -->
+          <ellipse cx="62" cy="155" rx="38" ry="18" fill="#d4c4b0" opacity=".5"/>
+          <rect x="36" y="95" width="52" height="65" rx="24" fill="#c4a882"/>
+          <!-- head -->
+          <circle cx="62" cy="76" r="30" fill="#e8c99a"/>
+          <!-- hair -->
+          <ellipse cx="62" cy="52" rx="30" ry="14" fill="#7a5c3a"/>
+          <ellipse cx="48" cy="63" rx="10" ry="20" fill="#7a5c3a"/>
+          <!-- eyes -->
+          <circle cx="54" cy="74" r="3.5" fill="#3a2c1e"/>
+          <circle cx="70" cy="74" r="3.5" fill="#3a2c1e"/>
+          <!-- smile -->
+          <path d="M55 84 Q62 90 69 84" stroke="#3a2c1e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- arms -->
+          <path d="M36 120 Q14 140 22 160" stroke="#c4a882" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <path d="M88 120 Q110 140 102 160" stroke="#c4a882" stroke-width="12" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Right person (seated, relaxed) -->
+        <g transform="translate(252,130)">
+          <ellipse cx="62" cy="155" rx="38" ry="18" fill="#d4c4b0" opacity=".5"/>
+          <rect x="36" y="95" width="52" height="65" rx="24" fill="#a8917a"/>
+          <!-- head -->
+          <circle cx="62" cy="76" r="30" fill="#d4a882"/>
+          <!-- hair -->
+          <ellipse cx="62" cy="48" rx="28" ry="18" fill="#2c1e14"/>
+          <ellipse cx="76" cy="58" rx="10" ry="22" fill="#2c1e14"/>
+          <!-- eyes -->
+          <circle cx="54" cy="74" r="3.5" fill="#1c1410"/>
+          <circle cx="70" cy="74" r="3.5" fill="#1c1410"/>
+          <!-- expression: soft, listening -->
+          <path d="M55 85 Q62 89 69 85" stroke="#1c1410" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- Speech bubble LEFT -->
+        <g transform="translate(90,48)">
+          <rect x="0" y="0" width="130" height="52" rx="16" fill="white" stroke="#ddd5c4" stroke-width="1.5"/>
+          <polygon points="24,52 14,68 44,52" fill="white" stroke="#ddd5c4" stroke-width="1.5"/>
+          <polygon points="24,52 14,68 44,52" fill="white"/>
+          <text x="16" y="22" font-family="Lora,serif" font-size="11" fill="#3a342c" font-style="italic">Hey. I've been thinking...</text>
+          <text x="16" y="40" font-family="DM Sans,sans-serif" font-size="10" fill="#7a7065">just wanted someone to talk to.</text>
+        </g>
+
+        <!-- Speech bubble RIGHT -->
+        <g transform="translate(218,56)">
+          <rect x="0" y="0" width="115" height="44" rx="14" fill="#1c1814"/>
+          <polygon points="91,44 106,58 76,44" fill="#1c1814"/>
+          <text x="14" y="20" font-family="Lora,serif" font-size="11" fill="rgba(250,248,244,.9)" font-style="italic">I know that feeling.</text>
+          <text x="14" y="36" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(250,248,244,.55)">You're not alone here.</text>
+        </g>
+
+        <!-- Floating sparkles -->
+        <g opacity=".6" class="float2">
+          <circle cx="178" cy="60" r="3" fill="#b08d6a"/>
+          <circle cx="195" cy="44" r="2" fill="#d4b896"/>
+          <circle cx="165" cy="40" r="1.5" fill="#b08d6a"/>
+        </g>
+
+        <!-- Ground line -->
+        <line x1="60" y1="298" x2="380" y2="298" stroke="#ddd5c4" stroke-width="1"/>
+        <!-- Plants on ground -->
+        <g transform="translate(50,260)" opacity=".7">
+          <path d="M8 38 Q8 10 8 0" stroke="#547358" stroke-width="2" fill="none"/>
+          <ellipse cx="8" cy="10" rx="10" ry="14" fill="#7a9e7e" transform="rotate(-20,8,10)"/>
+          <ellipse cx="8" cy="18" rx="8" ry="12" fill="#5c7a5e" transform="rotate(15,8,18)"/>
+        </g>
+        <g transform="translate(362,255)" opacity=".7">
+          <path d="M8 42 Q8 12 8 0" stroke="#547358" stroke-width="2" fill="none"/>
+          <ellipse cx="8" cy="8" rx="11" ry="15" fill="#7a9e7e" transform="rotate(20,8,8)"/>
+          <ellipse cx="8" cy="20" rx="9" ry="12" fill="#5c7a5e" transform="rotate(-15,8,20)"/>
+        </g>
+
+        <!-- Small hearts floating -->
+        <g opacity=".4" style="animation:float2 4s ease-in-out infinite 1.2s">
+          <text x="200" y="270" font-size="14" text-anchor="middle">🤍</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHAT IT IS ═══ -->
+<section id="what" class="noise-section">
+  <div class="si">
+    <div class="noise-grid">
+      <div class="noise-copy reveal">
+        <div class="stag">What sustalk is</div>
+        <h2 class="sh">We're building a small place where talking feels <em>natural again.</em></h2>
+        <p><strong>No identity. No pressure.</strong> Just a clean moment with someone who understands you.</p>
+        <p>Not another social platform. Not an app that asks you to perform. Just a conversation that feels human again.</p>
+        <div class="pull-quote">"Two people. One honest conversation. Nothing else."</div>
+        <p>Something more honest. A softer, calmer corner of the internet.</p>
+      </div>
+
+      <!-- ILLUSTRATION: Phone showing noisy app vs sustalk calm interface -->
+      <div class="noise-illo reveal">
+        <svg width="380" height="380" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left phone: NOISY app -->
+          <g transform="translate(18,30)">
+            <rect x="0" y="0" width="140" height="240" rx="18" fill="#e8e0d2" stroke="#c8bfb0" stroke-width="1.5"/>
+            <rect x="8" y="8" width="124" height="224" rx="12" fill="#f5f1ea"/>
+            <!-- notch -->
+            <rect x="45" y="12" width="50" height="8" rx="4" fill="#c8bfb0"/>
+            <!-- noisy feed items -->
+            <rect x="14" y="30" width="112" height="22" rx="6" fill="#e8ddd0" opacity=".7"/>
+            <rect x="14" y="58" width="112" height="40" rx="6" fill="#ded4c4" opacity=".6"/>
+            <!-- like numbers flying -->
+            <text x="18" y="48" font-size="8" fill="#b08d6a" font-family="DM Sans,sans-serif">❤️ 2.4k  🔁 891  💬 234</text>
+            <text x="18" y="74" font-size="7.5" fill="#7a7065" font-family="DM Sans,sans-serif">@someone posted a highlight reel</text>
+            <text x="18" y="86" font-size="7" fill="#b0a696" font-family="DM Sans,sans-serif">of their perfect life again...</text>
+            <rect x="14" y="104" width="112" height="28" rx="6" fill="#e8ddd0" opacity=".6"/>
+            <text x="18" y="118" font-size="7.5" fill="#7a7065" font-family="DM Sans,sans-serif">📣 AD: You need this product!</text>
+            <text x="18" y="128" font-size="7" fill="#b0a696">Limited time. Buy now. Scroll on.</text>
+            <rect x="14" y="138" width="112" height="26" rx="6" fill="#ded4c4" opacity=".5"/>
+            <text x="18" y="152" font-size="7.5" fill="#7a7065">🔥 Trending: Nothing that matters</text>
+            <!-- Chaos x marks -->
+            <text x="100" y="58" font-size="16" fill="#c4a882" opacity=".5">✕</text>
+            <text x="14" y="180" font-size="7.5" fill="#b0a696" font-family="Lora,serif" font-style="italic">The noise never stops.</text>
+            <!-- phone label -->
+            <text x="70" y="228" font-size="9" fill="#b0a696" font-family="DM Sans,sans-serif" text-anchor="middle">everywhere else</text>
+          </g>
+
+          <!-- Arrow in between -->
+          <g transform="translate(168, 155)">
+            <path d="M0 20 Q22 20 44 20" stroke="#b08d6a" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+            <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#b08d6a" stroke-width="1.5"/></marker></defs>
+            <text x="22" y="14" font-size="9" fill="#b08d6a" font-family="Lora,serif" font-style="italic" text-anchor="middle">vs</text>
+          </g>
+
+          <!-- Right phone: SUSTALK calm -->
+          <g transform="translate(222,30)">
+            <rect x="0" y="0" width="140" height="240" rx="18" fill="#1c1814" stroke="#3a342c" stroke-width="1.5"/>
+            <rect x="8" y="8" width="124" height="224" rx="12" fill="#2a2420"/>
+            <!-- notch -->
+            <rect x="45" y="12" width="50" height="8" rx="4" fill="#3a342c"/>
+            <!-- header -->
+            <text x="70" y="36" font-size="9" fill="rgba(250,248,244,.45)" font-family="Lora,serif" font-style="italic" text-anchor="middle">sustalk</text>
+            <!-- Message bubbles - calm -->
+            <rect x="14" y="48" width="80" height="28" rx="10" fill="#3a342c"/>
+            <text x="22" y="62" font-size="7.5" fill="rgba(250,248,244,.8)" font-family="DM Sans,sans-serif">Hey. Been a long day.</text>
+            <text x="22" y="72" font-size="7" fill="rgba(250,248,244,.45)">just now</text>
+            <rect x="46" y="84" width="80" height="28" rx="10" fill="#b08d6a" opacity=".85"/>
+            <text x="54" y="98" font-size="7.5" fill="rgba(250,248,244,.9)" font-family="DM Sans,sans-serif">I get it. Tell me about it.</text>
+            <text x="54" y="108" font-size="7" fill="rgba(250,248,244,.45)">a stranger</text>
+            <rect x="14" y="120" width="90" height="36" rx="10" fill="#3a342c"/>
+            <text x="22" y="134" font-size="7.5" fill="rgba(250,248,244,.8)">It's just... everything feels</text>
+            <text x="22" y="144" font-size="7.5" fill="rgba(250,248,244,.8)">loud and I needed quiet.</text>
+            <text x="22" y="152" font-size="7" fill="rgba(250,248,244,.4)">just now</text>
+            <!-- typing indicator -->
+            <rect x="46" y="164" width="44" height="20" rx="10" fill="#b08d6a" opacity=".5"/>
+            <circle cx="58" cy="174" r="2.5" fill="rgba(250,248,244,.7)"/>
+            <circle cx="68" cy="174" r="2.5" fill="rgba(250,248,244,.7)"/>
+            <circle cx="78" cy="174" r="2.5" fill="rgba(250,248,244,.7)"/>
+            <!-- no likes, no numbers at bottom -->
+            <text x="70" y="220" font-size="8" fill="rgba(250,248,244,.25)" font-family="DM Sans,sans-serif" text-anchor="middle">no likes. no followers.</text>
+            <text x="70" y="230" font-size="9" fill="rgba(250,248,244,.25)" font-family="Lora,serif" font-style="italic" text-anchor="middle">just this.</text>
+          </g>
+
+          <!-- Floating leaf -->
+          <g transform="translate(165,300)" opacity=".5" style="animation:sway 4s ease-in-out infinite">
+            <path d="M10 0 Q20 10 10 20 Q0 10 10 0Z" fill="#7a9e7e"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY IT MATTERS ═══ -->
+<section id="why">
+  <div class="si">
+    <div class="stag reveal">Why this matters</div>
+    <h2 class="sh reveal">People crave connection, but every<br>platform <em>pushes performance.</em></h2>
+    <p class="sdesc reveal">Likes, filters, comparisons, noise. Somewhere along the way, conversation got lost. sustalk is our answer to that feeling.</p>
+
+    <div class="matters-grid">
+
+      <!-- Card 1: Performance culture -->
+      <div class="mcard reveal">
+        <div class="mcard-illo">
+          <svg width="110" height="80" viewBox="0 0 110 80">
+            <rect x="5" y="10" width="100" height="60" rx="10" fill="#ede8df" stroke="#ddd5c4" stroke-width="1"/>
+            <circle cx="30" cy="35" r="14" fill="#c4a882" opacity=".6"/>
+            <text x="28" y="39" font-size="13" text-anchor="middle">🎭</text>
+            <rect x="52" y="26" width="46" height="6" rx="3" fill="#ddd5c4"/>
+            <rect x="52" y="37" width="34" height="6" rx="3" fill="#e8e0d2"/>
+            <!-- Like counter -->
+            <rect x="52" y="52" width="22" height="12" rx="6" fill="#b08d6a" opacity=".4"/>
+            <text x="63" y="61" font-size="7" fill="#7a5c3a" text-anchor="middle">❤️ 1.2k</text>
+          </svg>
+        </div>
+        <h3>Platforms ask you to perform</h3>
+        <p>Every post is a stage. Every like is a score. You stopped talking — you started broadcasting.</p>
+      </div>
+
+      <!-- Card 2: Endless scroll -->
+      <div class="mcard reveal">
+        <div class="mcard-illo">
+          <svg width="110" height="80" viewBox="0 0 110 80">
+            <!-- Phone with infinite scroll -->
+            <rect x="30" y="4" width="50" height="72" rx="10" fill="#e8e0d2" stroke="#ddd5c4" stroke-width="1"/>
+            <rect x="35" y="12" width="40" height="56" rx="6" fill="#f5f1ea"/>
+            <rect x="38" y="15" width="34" height="8" rx="3" fill="#ded4c4" opacity=".8"/>
+            <rect x="38" y="26" width="34" height="8" rx="3" fill="#e8ddd0" opacity=".7"/>
+            <rect x="38" y="37" width="34" height="8" rx="3" fill="#ded4c4" opacity=".6"/>
+            <rect x="38" y="48" width="34" height="8" rx="3" fill="#e8ddd0" opacity=".5"/>
+            <!-- Arrow going down endlessly -->
+            <path d="M97 30 L97 65" stroke="#b08d6a" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#ad)"/>
+            <defs><marker id="ad" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L3 3 L0 6" stroke="#b08d6a" stroke-width="1.5" fill="none"/></marker></defs>
+            <text x="100" y="56" font-size="7" fill="#b0a696" font-family="DM Sans,sans-serif" transform="rotate(90,100,50)">∞</text>
+          </svg>
+        </div>
+        <h3>Scrolling replaced listening</h3>
+        <p>The feed never ends, but connection does. We're online more than ever and lonelier than ever.</p>
+      </div>
+
+      <!-- Card 3: Lost conversation -->
+      <div class="mcard reveal">
+        <div class="mcard-illo">
+          <svg width="110" height="80" viewBox="0 0 110 80">
+            <!-- Empty chat bubble fading -->
+            <rect x="8" y="12" width="60" height="32" rx="10" fill="#ede8df" stroke="#ddd5c4" stroke-width="1" opacity=".8"/>
+            <polygon points="18,44 10,58 32,44" fill="#ede8df" stroke="#ddd5c4" stroke-width="1"/>
+            <polygon points="18,44 10,58 32,44" fill="#ede8df"/>
+            <!-- question mark inside -->
+            <text x="38" y="34" font-size="18" fill="#c4b8a8" text-anchor="middle">?</text>
+            <!-- fading dotted lines -->
+            <line x1="72" y1="28" x2="98" y2="20" stroke="#ddd5c4" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="72" y1="36" x2="102" y2="36" stroke="#ddd5c4" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="72" y1="44" x2="96" y2="52" stroke="#ddd5c4" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="66" y="70" font-size="9" fill="#b0a696" font-family="Lora,serif" font-style="italic">where did it go?</text>
+          </svg>
+        </div>
+        <h3>Conversation got quiet</h3>
+        <p>Real talk — the kind that goes somewhere — got buried under the noise of everyone broadcasting at once.</p>
+      </div>
+
+      <!-- Card 4: Two people -->
+      <div class="mcard reveal">
+        <div class="mcard-illo">
+          <svg width="110" height="80" viewBox="0 0 110 80">
+            <!-- Two simple figures facing each other -->
+            <circle cx="32" cy="26" r="12" fill="#c4a882" opacity=".7"/>
+            <rect x="22" y="38" width="20" height="24" rx="8" fill="#b08d6a" opacity=".6"/>
+            <circle cx="78" cy="26" r="12" fill="#8a7060" opacity=".7"/>
+            <rect x="68" y="38" width="20" height="24" rx="8" fill="#7a5c3a" opacity=".6"/>
+            <!-- Heart in between -->
+            <text x="55" y="48" font-size="18" text-anchor="middle">🤍</text>
+            <!-- Small chat arrows -->
+            <path d="M46 30 L64 30" stroke="#b08d6a" stroke-width="1.5" fill="none"/>
+            <circle cx="55" cy="30" r="3" fill="#b08d6a" opacity=".5"/>
+          </svg>
+        </div>
+        <h3>sustalk brings it back</h3>
+        <p>Two people. A clean moment. No audience. No algorithm. Just a conversation that feels human again.</p>
+      </div>
+
+      <!-- Card 5: Calm corner -->
+      <div class="mcard reveal">
+        <div class="mcard-illo">
+          <svg width="110" height="80" viewBox="0 0 110 80">
+            <!-- Cozy corner: small bench under a tree -->
+            <circle cx="55" cy="22" r="20" fill="#7a9e7e" opacity=".5"/>
+            <circle cx="42" cy="28" r="14" fill="#5c7a5e" opacity=".5"/>
+            <circle cx="68" cy="26" r="16" fill="#7a9e7e" opacity=".45"/>
+            <rect x="50" y="38" width="6" height="22" fill="#7a5c3a" opacity=".6"/>
+            <!-- bench -->
+            <rect x="24" y="60" width="62" height="8" rx="4" fill="#c4a882" opacity=".7"/>
+            <rect x="28" y="68" width="8" height="10" rx="2" fill="#b08d6a" opacity=".6"/>
+            <rect x="74" y="68" width="8" height="10" rx="2" fill="#b08d6a" opacity=".6"/>
+            <!-- soft stars above -->
+            <circle cx="24" cy="16" r="1.5" fill="#b08d6a" opacity=".6"/>
+            <circle cx="86" cy="12" r="1.5" fill="#b08d6a" opacity=".5"/>
+            <circle cx="15" cy="35" r="1" fill="#b08d6a" opacity=".4"/>
+          </svg>
+        </div>
+        <h3>A softer corner of the internet</h3>
+        <p>A calmer, gentler place. Where what you say matters more than how many people saw it.</p>
+      </div>
+
+      <!-- Card 6: No identity -->
+      <div class="mcard reveal">
+        <div class="mcard-illo">
+          <svg width="110" height="80" viewBox="0 0 110 80">
+            <!-- Profile card with X through it -->
+            <rect x="10" y="10" width="90" height="60" rx="10" fill="#ede8df" stroke="#ddd5c4" stroke-width="1"/>
+            <!-- Profile placeholder circle with X -->
+            <circle cx="34" cy="36" r="16" fill="#d4c4b0" opacity=".6"/>
+            <text x="34" y="42" font-size="16" text-anchor="middle" fill="#c4b0a0">?</text>
+            <!-- Lines for "name/info" with strikethrough -->
+            <rect x="56" y="26" width="36" height="6" rx="3" fill="#ddd5c4" opacity=".7"/>
+            <line x1="54" y1="29" x2="94" y2="29" stroke="#b08d6a" stroke-width="1.5" opacity=".5"/>
+            <rect x="56" y="38" width="26" height="6" rx="3" fill="#e8e0d2" opacity=".6"/>
+            <line x1="54" y1="41" x2="84" y2="41" stroke="#b08d6a" stroke-width="1.5" opacity=".5"/>
+            <!-- small tick / check below -->
+            <text x="55" y="66" font-size="9" fill="#547358" font-family="Lora,serif" font-style="italic">just you. no label.</text>
+          </svg>
+        </div>
+        <h3>No identity required</h3>
+        <p>We don't need your face, your follower count, or your history. Just your presence, right now.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIBE CHECK ═══ -->
+<section class="vibe-section">
+  <div class="si">
+    <div class="vibe-center reveal">
+      <div class="stag" style="justify-content:center">Quick vibe question</div>
+      <h2 class="sh" style="text-align:center">What brings<br>you here?</h2>
+      <p class="vibe-sub">Your answers help us understand the moment you are in, not who you are.</p>
+    </div>
+
+    <div class="vibe-layout">
+      <div class="vibe-pills-col reveal">
+        <div class="vibe-pill" onclick="this.classList.toggle('active')">
+          <span class="vp-emoji">😮‍💨</span><span class="vp-text">tired of the online noise</span>
+        </div>
+        <div class="vibe-pill" onclick="this.classList.toggle('active')">
+          <span class="vp-emoji">😔</span><span class="vp-text">feeling a little disconnected</span>
+        </div>
+        <div class="vibe-pill" onclick="this.classList.toggle('active')">
+          <span class="vp-emoji">🫶</span><span class="vp-text">just need someone to talk to</span>
+        </div>
+      </div>
+
+      <!-- CENTER ILLUSTRATION: Human sitting, surrounded by floating thoughts -->
+      <div class="vibe-center-illo reveal">
+        <svg width="200" height="260" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft glow bg -->
+          <circle cx="100" cy="130" r="90" fill="#e8e0d2" opacity=".4"/>
+          <!-- Person seated, contemplative -->
+          <ellipse cx="100" cy="218" rx="44" ry="12" fill="#d4c4b0" opacity=".4"/>
+          <!-- legs -->
+          <path d="M80 190 Q70 210 64 218" stroke="#c4a882" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M120 190 Q130 210 136 218" stroke="#c4a882" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <!-- body -->
+          <rect x="72" y="120" width="56" height="76" rx="26" fill="#b08d6a" opacity=".8"/>
+          <!-- head -->
+          <circle cx="100" cy="100" r="32" fill="#e8c99a"/>
+          <!-- hair -->
+          <ellipse cx="100" cy="74" rx="30" ry="16" fill="#4a3828"/>
+          <ellipse cx="82" cy="86" rx="10" ry="22" fill="#4a3828"/>
+          <ellipse cx="118" cy="86" rx="8" ry="18" fill="#4a3828"/>
+          <!-- thinking eyes (looking up/aside) -->
+          <ellipse cx="90" cy="98" rx="4" ry="4.5" fill="#2c1e14"/>
+          <ellipse cx="110" cy="98" rx="4" ry="4.5" fill="#2c1e14"/>
+          <circle cx="91" cy="96" r="1.5" fill="white"/>
+          <circle cx="111" cy="96" r="1.5" fill="white"/>
+          <!-- soft mouth -->
+          <path d="M92 112 Q100 117 108 112" stroke="#2c1e14" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <!-- arm up, hand on chin thinking -->
+          <path d="M72 145 Q48 140 44 126" stroke="#b08d6a" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <circle cx="44" cy="122" r="9" fill="#e8c99a"/>
+          <!-- other arm -->
+          <path d="M128 145 Q148 152 152 166" stroke="#b08d6a" stroke-width="13" stroke-linecap="round" fill="none"/>
+
+          <!-- Floating thought bubbles -->
+          <g opacity=".5" class="float">
+            <circle cx="148" cy="68" r="16" fill="white" stroke="#ddd5c4" stroke-width="1"/>
+            <text x="148" y="73" font-size="14" text-anchor="middle">💬</text>
+          </g>
+          <g opacity=".4" class="float2">
+            <circle cx="46" cy="58" r="13" fill="white" stroke="#ddd5c4" stroke-width="1"/>
+            <text x="46" y="63" font-size="12" text-anchor="middle">🌿</text>
+          </g>
+          <g opacity=".35" style="animation:float2 7s ease-in-out infinite 2s">
+            <circle cx="160" cy="108" r="11" fill="white" stroke="#ddd5c4" stroke-width="1"/>
+            <text x="160" y="113" font-size="10" text-anchor="middle">✨</text>
+          </g>
+          <!-- tiny dot trail for thought bubbles -->
+          <circle cx="130" cy="88" r="3" fill="#ddd5c4" opacity=".6"/>
+          <circle cx="140" cy="80" r="2" fill="#ddd5c4" opacity=".4"/>
+          <circle cx="38" cy="74" r="2.5" fill="#ddd5c4" opacity=".5"/>
+          <circle cx="42" cy="66" r="1.5" fill="#ddd5c4" opacity=".35"/>
+        </svg>
+      </div>
+
+      <div class="vibe-pills-col reveal">
+        <div class="vibe-pill right" onclick="this.classList.toggle('active')">
+          <span class="vp-emoji">💬</span><span class="vp-text">looking for real conversations</span>
+        </div>
+        <div class="vibe-pill right" onclick="this.classList.toggle('active')">
+          <span class="vp-emoji">🤔</span><span class="vp-text">curious about what we're building</span>
+        </div>
+        <div class="vibe-pill right" onclick="this.classList.toggle('active')">
+          <span class="vp-emoji">✨</span><span class="vp-text">want early access</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-section">
+  <div class="si">
+    <div class="stag reveal">How it works</div>
+    <h2 class="sh reveal">Three quiet steps to<br><em>real connection.</em></h2>
+
+    <div class="how-steps">
+      <div class="how-connector"></div>
+
+      <!-- Step 1 -->
+      <div class="step reveal">
+        <div class="step-illo">
+          <svg width="120" height="110" viewBox="0 0 120 110" fill="none">
+            <!-- Envelope / email join -->
+            <rect x="15" y="25" width="90" height="60" rx="12" fill="#ede8df" stroke="#ddd5c4" stroke-width="1.5"/>
+            <path d="M15 34 L60 62 L105 34" stroke="#c4b0a0" stroke-width="1.5" fill="none"/>
+            <!-- Seal / early badge -->
+            <circle cx="60" cy="90" r="0" fill="none"/>
+            <circle cx="87" cy="30" r="14" fill="#b08d6a"/>
+            <text x="87" y="35" font-size="9" fill="white" font-family="Lora,serif" font-style="italic" text-anchor="middle">early</text>
+            <!-- small sparkle -->
+            <text x="20" y="24" font-size="12" opacity=".6">✨</text>
+          </svg>
+        </div>
+        <div class="step-num">1</div>
+        <h3>Claim your early spot</h3>
+        <p>No profile. No photo. No follower count. Just your email and a sense that something's missing.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step reveal">
+        <div class="step-illo">
+          <svg width="120" height="110" viewBox="0 0 120 110" fill="none">
+            <!-- Two silhouettes being connected by a dotted line -->
+            <circle cx="32" cy="40" r="18" fill="#c4a882" opacity=".55"/>
+            <rect x="18" y="56" width="28" height="30" rx="12" fill="#b08d6a" opacity=".5"/>
+            <circle cx="88" cy="40" r="18" fill="#8a7060" opacity=".55"/>
+            <rect x="74" y="56" width="28" height="30" rx="12" fill="#7a5c3a" opacity=".5"/>
+            <!-- connecting line with heart -->
+            <path d="M50 48 Q60 40 70 48" stroke="#b08d6a" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+            <text x="60" y="44" font-size="14" text-anchor="middle">🤍</text>
+            <!-- soft glow -->
+            <circle cx="60" cy="52" r="22" fill="rgba(176,141,106,.08)" stroke="rgba(176,141,106,.2)" stroke-width="1" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <div class="step-num">2</div>
+        <h3>Get matched quietly</h3>
+        <p>We pair you with someone who feels the same. One conversation at a time. No audience.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step reveal">
+        <div class="step-illo">
+          <svg width="120" height="110" viewBox="0 0 120 110" fill="none">
+            <!-- Clean chat window -->
+            <rect x="10" y="10" width="100" height="80" rx="14" fill="#1c1814"/>
+            <rect x="10" y="10" width="100" height="22" rx="14" fill="#2a2420"/>
+            <rect x="10" y="22" width="100" height="10" fill="#2a2420"/>
+            <text x="60" y="26" font-size="8" fill="rgba(250,248,244,.4)" text-anchor="middle" font-family="Lora,serif" font-style="italic">sustalk</text>
+            <!-- messages -->
+            <rect x="18" y="40" width="56" height="16" rx="8" fill="#3a342c"/>
+            <rect x="46" y="62" width="56" height="16" rx="8" fill="#b08d6a" opacity=".8"/>
+            <!-- typing -->
+            <rect x="18" y="82" width="30" height="12" rx="6" fill="#3a342c" opacity=".6"/>
+            <circle cx="27" cy="88" r="2" fill="rgba(250,248,244,.5)"/>
+            <circle cx="33" cy="88" r="2" fill="rgba(250,248,244,.5)"/>
+            <circle cx="39" cy="88" r="2" fill="rgba(250,248,244,.5)"/>
+          </svg>
+        </div>
+        <div class="step-num">3</div>
+        <h3>Just talk</h3>
+        <p>A clean window. Two people. As long as it needs to last. Then you both move on, changed slightly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BEFORE / AFTER COMPARISON ═══ -->
+<section>
+  <div class="si">
+    <div class="stag reveal">The difference</div>
+    <h2 class="sh reveal">The internet you know<br>vs the internet <em>you need.</em></h2>
+
+    <div class="compare-grid reveal">
+      <div class="compare-col theirs">
+        <h4>🔊 Everywhere else</h4>
+        <div class="compare-item"><span class="ci-icon">✕</span> Built for performance and broadcast</div>
+        <div class="compare-item"><span class="ci-icon">✕</span> Likes, follower counts, comparisons</div>
+        <div class="compare-item"><span class="ci-icon">✕</span> Infinite scroll, algorithmic noise</div>
+        <div class="compare-item"><span class="ci-icon">✕</span> Your identity is the product</div>
+        <div class="compare-item"><span class="ci-icon">✕</span> Talking at everyone, heard by no one</div>
+        <div class="compare-item"><span class="ci-icon">✕</span> Optimised for addiction, not connection</div>
+      </div>
+
+      <div class="compare-vs"><div class="vs-circle">vs</div></div>
+
+      <div class="compare-col">
+        <h4>🌿 sustalk</h4>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--green)">✓</span> Built for honest, human conversation</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--green)">✓</span> No likes, no followers, no feed</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--green)">✓</span> One conversation. Two people. That's it.</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--green)">✓</span> No identity required</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--green)">✓</span> Talking to someone, truly heard</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--green)">✓</span> Optimised for a single quiet moment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUOTE / DARK ═══ -->
+<section class="quote-section">
+  <div class="quote-inner">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">People crave connection, but <em>every platform pushes performance.</em><br>Somewhere along the way, conversation got lost.</p>
+    <p style="font-size:15px;font-weight:300;color:rgba(250,248,244,.45);font-style:italic;font-family:'Lora',serif">sustalk is our answer to that feeling.</p>
+
+    <!-- Illustration: two silhouettes in darkness with a single warm light between them -->
+    <div class="quote-illo">
+      <svg width="420" height="160" viewBox="0 0 420 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="float">
+        <!-- Dark ground -->
+        <rect x="0" y="110" width="420" height="50" rx="0" fill="rgba(255,255,255,.03)"/>
+        <!-- Warm glow between them -->
+        <radialGradient id="wglow" cx="50%" cy="80%"><stop offset="0%" stop-color="#b08d6a" stop-opacity=".35"/><stop offset="100%" stop-color="#b08d6a" stop-opacity="0"/></radialGradient>
+        <ellipse cx="210" cy="120" rx="100" ry="60" fill="url(#wglow)"/>
+
+        <!-- Left figure -->
+        <circle cx="118" cy="58" r="22" fill="rgba(176,141,106,.3)"/>
+        <rect x="104" y="78" width="28" height="40" rx="13" fill="rgba(176,141,106,.2)"/>
+
+        <!-- Right figure -->
+        <circle cx="302" cy="58" r="22" fill="rgba(138,106,72,.3)"/>
+        <rect x="288" y="78" width="28" height="40" rx="13" fill="rgba(138,106,72,.2)"/>
+
+        <!-- Lantern / light source between them -->
+        <rect x="200" y="82" width="20" height="28" rx="4" fill="rgba(212,184,150,.15)" stroke="rgba(212,184,150,.3)" stroke-width="1"/>
+        <ellipse cx="210" cy="82" rx="10" ry="6" fill="rgba(212,184,150,.3)"/>
+        <line x1="210" y1="76" x2="210" y2="68" stroke="rgba(212,184,150,.3)" stroke-width="1"/>
+        <!-- Light rays -->
+        <line x1="200" y1="96" x2="158" y2="96" stroke="rgba(212,184,150,.12)" stroke-width="12"/>
+        <line x1="220" y1="96" x2="262" y2="96" stroke="rgba(212,184,150,.12)" stroke-width="12"/>
+
+        <!-- Speech bubbles faint -->
+        <rect x="60" y="28" width="60" height="22" rx="8" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+        <text x="90" y="43" font-size="9" fill="rgba(250,248,244,.35)" text-anchor="middle" font-family="Lora,serif" font-style="italic">just talking.</text>
+        <rect x="300" y="28" width="62" height="22" rx="8" fill="rgba(176,141,106,.12)" stroke="rgba(176,141,106,.2)" stroke-width="1"/>
+        <text x="331" y="43" font-size="9" fill="rgba(250,248,244,.35)" text-anchor="middle" font-family="Lora,serif" font-style="italic">truly heard.</text>
+
+        <!-- Stars -->
+        <circle cx="40" cy="20" r="1.5" fill="rgba(250,248,244,.3)"/>
+        <circle cx="80" cy="10" r="1" fill="rgba(250,248,244,.25)"/>
+        <circle cx="340" cy="15" r="1.5" fill="rgba(250,248,244,.3)"/>
+        <circle cx="380" cy="30" r="1" fill="rgba(250,248,244,.2)"/>
+        <circle cx="210" cy="8" r="2" fill="rgba(212,184,150,.4)"/>
+        <circle cx="165" cy="18" r="1" fill="rgba(250,248,244,.2)"/>
+        <circle cx="255" cy="12" r="1" fill="rgba(250,248,244,.2)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EARLY ACCESS + WAITLIST ═══ -->
+<section id="waitlist" class="early-section">
+  <div class="si">
+    <div class="early-grid">
+      <div class="reveal">
+        <div class="stag">Why we invite you early</div>
+        <h2 class="sh">Early users shape the <em>heart of a product.</em></h2>
+        <p class="sdesc">They feel the idea before it becomes popular. If you are here now, there is a reason.</p>
+
+        <ul class="early-reasons">
+          <li class="er-li"><span class="er-icon">🌱</span><span>Early users help us build something that actually means something — not just something that scales.</span></li>
+          <li class="er-li"><span class="er-icon">💌</span><span>You'll be the first to get access when we open the doors. No waitlist limbo, ever.</span></li>
+          <li class="er-li"><span class="er-icon">🔕</span><span>No spam. No newsletters. One email when you're in. That's the whole deal.</span></li>
+          <li class="er-li"><span class="er-icon">🎯</span><span>Your early spot is open right now. Step in and help build something meaningful.</span></li>
+        </ul>
+
+        <!-- Small illustration of a seed/sprout growing -->
+        <svg width="220" height="120" viewBox="0 0 220 120" fill="none" style="margin-top:32px;opacity:.85">
+          <!-- Ground -->
+          <ellipse cx="110" cy="102" rx="90" ry="12" fill="#e8e0d2" opacity=".6"/>
+          <!-- Stem -->
+          <path d="M110 100 Q108 70 110 40" stroke="#547358" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Leaves -->
+          <path d="M110 70 Q88 55 76 42 Q95 48 110 70Z" fill="#7a9e7e" opacity=".8"/>
+          <path d="M110 58 Q132 44 145 32 Q126 40 110 58Z" fill="#5c7a5e" opacity=".75"/>
+          <!-- Flower / bloom at top -->
+          <circle cx="110" cy="34" r="10" fill="#d4b896" opacity=".7"/>
+          <circle cx="110" cy="34" r="6" fill="#b08d6a" opacity=".8"/>
+          <!-- Tiny people figures growing alongside -->
+          <circle cx="60" cy="86" r="8" fill="#c4a882" opacity=".5"/>
+          <rect x="54" y="94" width="12" height="16" rx="5" fill="#b08d6a" opacity=".4"/>
+          <circle cx="160" cy="82" r="10" fill="#8a7060" opacity=".5"/>
+          <rect x="153" y="92" width="14" height="18" rx="6" fill="#7a5c3a" opacity=".4"/>
+          <!-- Small text -->
+          <text x="110" y="118" font-size="9" fill="#7a7065" text-anchor="middle" font-family="Lora,serif" font-style="italic">you shape this.</text>
+        </svg>
+      </div>
+
+      <!-- WAITLIST BOX -->
+      <div class="wl-box reveal" id="waitlistBox">
+        <div id="formState">
+          <h3>Your early spot is open.</h3>
+          <p class="wl-sub">Step in. We'll let you know the moment we're ready for you.</p>
+
+          <div class="row2">
+            <div class="wf">
+              <label>First name</label>
+              <div class="iw">
+                <svg class="iico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input class="wi" type="text" id="wl-name" placeholder="Ada" autocomplete="given-name" required/>
+              </div>
+            </div>
+            <div class="wf">
+              <label>Last name</label>
+              <div class="iw">
+                <svg class="iico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input class="wi" type="text" placeholder="Lovelace" autocomplete="family-name"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf">
+            <label>Email address</label>
+            <div class="iw">
+              <svg class="iico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input class="wi" type="email" id="wl-email" placeholder="you@example.com" autocomplete="email" required/>
+            </div>
+          </div>
+
+          <span class="vibe-tag">What brings you here?</span>
+          <div class="mini-vibes">
+            <div class="mv" onclick="this.classList.toggle('active')"><span>😮‍💨</span> tired of the noise</div>
+            <div class="mv" onclick="this.classList.toggle('active')"><span>💬</span> real conversations</div>
+            <div class="mv" onclick="this.classList.toggle('active')"><span>😔</span> feeling disconnected</div>
+            <div class="mv" onclick="this.classList.toggle('active')"><span>🤔</span> just curious</div>
+            <div class="mv" onclick="this.classList.toggle('active')"><span>✨</span> early access</div>
+            <div class="mv" onclick="this.classList.toggle('active')"><span>🫶</span> someone to talk to</div>
+          </div>
+
+          <button class="btn-wl" id="wlBtn" onclick="submitWL()">
+            Claim my early spot →
+          </button>
+
+          <div class="pnote">
+            <svg class="pnico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            We do not collect personal identity. We do not send spam. This is your early access pass — nothing more.
+          </div>
+        </div>
+
+        <div class="success-state" id="successState">
+          <span class="se">🌿</span>
+          <h3>You're in the quiet now.</h3>
+          <p>We'll reach out the moment your spot opens.<br>Until then — breathe. The noise can wait.</p>
+          <svg width="180" height="80" viewBox="0 0 180 80" fill="none" style="margin-top:20px;opacity:.7">
+            <path d="M10 60 Q30 20 60 40 Q90 60 120 30 Q150 10 170 45" stroke="#b08d6a" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="10" cy="60" r="4" fill="#b08d6a" opacity=".5"/>
+            <circle cx="170" cy="45" r="4" fill="#b08d6a" opacity=".5"/>
+            <text x="90" y="76" font-size="10" fill="#7a7065" text-anchor="middle" font-family="Lora,serif" font-style="italic">your journey starts here.</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRIVACY ═══ -->
+<section class="priv-section">
+  <div class="si">
+    <div class="stag" style="justify-content:center;margin:0 auto 16px">Privacy note</div>
+    <h2 class="sh" style="text-align:center;margin-bottom:10px">We protect your quiet.</h2>
+    <p class="sdesc" style="text-align:center;margin:0 auto 0">We built sustalk around the belief that real connection requires real trust.</p>
+
+    <!-- Shield illustration -->
+    <div style="display:flex;justify-content:center;margin:36px 0 28px">
+      <svg width="200" height="130" viewBox="0 0 200 130" fill="none" class="float2">
+        <path d="M100 10 L168 38 L168 78 Q168 115 100 130 Q32 115 32 78 L32 38 Z" fill="#ecf2ec" stroke="#547358" stroke-width="1.5" opacity=".8"/>
+        <path d="M100 26 L152 48 L152 78 Q152 105 100 116 Q48 105 48 78 L48 48 Z" fill="white" opacity=".6"/>
+        <!-- checkmark inside shield -->
+        <path d="M74 72 L92 90 L128 54" stroke="#547358" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- small leaves around -->
+        <path d="M32 45 Q20 35 22 22 Q30 32 32 45Z" fill="#7a9e7e" opacity=".5"/>
+        <path d="M168 45 Q180 35 178 22 Q170 32 168 45Z" fill="#7a9e7e" opacity=".5"/>
+      </svg>
+    </div>
+
+    <div class="priv-blocks reveal">
+      <div class="pb"><span class="pb-ico">🪪</span> No personal identity collected</div>
+      <div class="pb"><span class="pb-ico">📭</span> Zero spam, ever</div>
+      <div class="pb"><span class="pb-ico">👁️</span> No profiles, no followers, no feed</div>
+      <div class="pb"><span class="pb-ico">🔒</span> Your conversations stay yours</div>
+      <div class="pb"><span class="pb-ico">🌿</span> No ads, no algorithms, no noise</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final">
+  <div style="position:relative;z-index:1;max-width:700px;margin:0 auto">
+    <h2>Your early spot<br>is <em>still open.</em></h2>
+    <p>Step in and be one of the first to try sustalk. It takes thirty seconds and costs nothing.</p>
+    <a class="btn-final" href="#waitlist">Join the quiet →</a>
+
+    <div class="final-illo">
+      <!-- Illustration: open door into light -->
+      <svg width="380" height="180" viewBox="0 0 380 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="float">
+        <!-- Warm glow through door -->
+        <radialGradient id="doorGlow" cx="50%" cy="50%"><stop offset="0%" stop-color="#b08d6a" stop-opacity=".5"/><stop offset="100%" stop-color="#b08d6a" stop-opacity="0"/></radialGradient>
+        <ellipse cx="190" cy="100" rx="80" ry="60" fill="url(#doorGlow)"/>
+
+        <!-- Door frame -->
+        <rect x="148" y="24" width="84" height="130" rx="6" fill="rgba(255,255,255,.05)" stroke="rgba(212,184,150,.3)" stroke-width="1.5"/>
+        <!-- Door open -->
+        <path d="M148 24 Q148 154 148 154 L188 148 L188 30 Z" fill="rgba(176,141,106,.15)" stroke="rgba(212,184,150,.25)" stroke-width="1"/>
+        <!-- Warm light spilling out -->
+        <path d="M148 154 L80 170 L80 20 L148 30 Z" fill="rgba(176,141,106,.07)"/>
+        <!-- Doorknob -->
+        <circle cx="182" cy="94" r="4" fill="rgba(212,184,150,.5)"/>
+
+        <!-- Small figures approaching -->
+        <g opacity=".5">
+          <circle cx="54" cy="128" r="9" fill="rgba(212,184,150,.6)"/>
+          <rect x="47" y="137" width="14" height="22" rx="6" fill="rgba(176,141,106,.5)"/>
+        </g>
+        <g opacity=".35">
+          <circle cx="320" cy="132" r="7" fill="rgba(176,141,106,.5)"/>
+          <rect x="314" y="139" width="12" height="18" rx="5" fill="rgba(138,106,72,.4)"/>
+        </g>
+
+        <!-- Stars/sparkles -->
+        <circle cx="90" cy="40" r="1.5" fill="rgba(250,248,244,.25)"/>
+        <circle cx="290" cy="30" r="1.5" fill="rgba(250,248,244,.2)"/>
+        <circle cx="340" cy="60" r="1" fill="rgba(250,248,244,.2)"/>
+        <circle cx="50" cy="70" r="1" fill="rgba(250,248,244,.2)"/>
+        <text x="190" y="18" font-size="13" text-anchor="middle" opacity=".4">✨</text>
+        <!-- ground -->
+        <line x1="20" y1="162" x2="360" y2="162" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" style="font-family:'Lora',serif;font-size:18px;font-weight:500;color:var(--text);text-decoration:none">sus<span style="color:var(--accent)">.</span>talk</a>
+  <span>© 2025 sustalk. All rights reserved. A quiet space in a world that never stops talking.</span>
+  <div class="flinks">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const b=document.getElementById('bar');
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  b.style.width=pct+'%';
+});
+
+// Reveal on scroll
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*100);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Waitlist submit
+function submitWL(){
+  const name=document.getElementById('wl-name').value.trim();
+  const email=document.getElementById('wl-email').value.trim();
+  if(!name||!email){
+    if(!name)document.getElementById('wl-name').style.borderColor='var(--accent)';
+    if(!email)document.getElementById('wl-email').style.borderColor='var(--accent)';
+    return;
+  }
+  const btn=document.getElementById('wlBtn');
+  btn.textContent='Saving your spot...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('formState').style.display='none';
+    document.getElementById('successState').style.display='block';
+  },1300);
+}
+
+// Smooth scroll nav
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
